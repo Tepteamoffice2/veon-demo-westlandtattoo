@@ -1,0 +1,223 @@
+---
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import FutureLink from "../components/FutureLink.astro";
+import "@fontsource/fira-sans/cyrillic-400.css";
+import "@fontsource/fira-sans/cyrillic-700.css";
+import "@fontsource/fira-sans/cyrillic-ext-400.css";
+import "@fontsource/fira-sans/latin-400.css";
+import "@fontsource/fira-sans/latin-700.css";
+import "@fontsource/fira-sans-extra-condensed/cyrillic-800.css";
+import "@fontsource/fira-sans-extra-condensed/latin-800.css";
+import displayFont from "@fontsource/fira-sans-extra-condensed/files/fira-sans-extra-condensed-cyrillic-800-normal.woff2?url";
+import "../styles/page.css";
+const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const ig = "https://www.instagram.com/westlandtattoolviv/";
+const dm = "https://ig.me/m/westlandtattoolviv";
+const map = "https://www.google.com/maps/search/?api=1&query=49.843135,24.004941";
+const soon = "Розділ у розробці";
+const works = [
+  { f: "snake", w: 900, h: 1200, t: "Змія навколо передпліччя", alt: "Чорне тату змії, що обвиває передпліччя" },
+  { f: "abstract", w: 853, h: 1280, t: "Абстрактний рукав", alt: "Чорний абстрактний рукав із плавних хвиль на передпліччі" },
+  { f: "dagger", w: 900, h: 1200, t: "Кинджал на гомілці", alt: "Графічне тату кинджала на гомілці" },
+  { f: "lettering", w: 720, h: 960, t: "Напис на спині", alt: "Тонкий рукописний напис чорним і червоним на спині" },
+  { f: "black-arm", w: 900, h: 1200, t: "Графіка на передпліччі", alt: "Чорна експресивна графіка на передпліччі" },
+  { f: "thorns", w: 900, h: 1200, t: "Композиція на нозі", alt: "Графічна композиція з ланцюгом на гомілці" },
+];
+const faq = [
+  ["Чи боляче робити тату?", "Відчуття індивідуальні, і деякі ділянки чутливіші за інші. Майстри працюють дбайливо, а за потреби можна використати знеболення."],
+  ["Можна прийти зі своїм ескізом?", "Так. Майстер адаптує зображення під анатомію тіла. Якщо потрібно, допоможемо доопрацювати дизайн або намалюємо щось у схожому стилі."],
+  ["Скільки триває сеанс?", "Невеликі роботи займають 1–2 години. Великі тривають 8–10 годин або діляться на кілька зустрічей."],
+  ["Як підготуватися?", "Виспіться та добре поїжте. За два дні до сеансу не вживайте алкоголь і не засмагайте. Одягніть зручний одяг, який відкриває місце тату."],
+  ["Як доглядати після сеансу?", "Ми клеїмо загоювальну плівку, яку не потрібно знімати 5 днів. Далі потрібен спеціальний крем, його можна придбати у студії."],
+  ["Чи можна робити тату влітку?", "Так, але 2–3 тижні після сеансу уникайте сонця та води."],
+];
+const ld = {
+  "@context": "https://schema.org", "@type": "TattooParlor", name: "West Land Tattoo Lviv", telephone: "+380734373745",
+  email: "westlandtattoolviv@gmail.com", priceRange: "від 1500 грн",
+  address: { "@type": "PostalAddress", streetAddress: "вул. Квітки-Основ'яненка, 4", addressLocality: "Львів", addressCountry: "UA" },
+  openingHours: "Mo-Su 09:00-23:00", sameAs: [ig],
+};
+---
+<Base lang="uk" title="Тату у Львові від 1500 грн | West Land Tattoo Lviv" description="Тату-студія West Land Tattoo у Львові: мінімалізм, графіка, парні тату та подарункові сертифікати. Подивіться роботи, дізнайтеся вартість і напишіть майстру.">
+  <Fragment slot="head">
+    <link rel="icon" type="image/png" href={`${b}favicon.png`} />
+    <meta name="theme-color" content="#E9EDEB" />
+    <link rel="preload" as="font" type="font/woff2" href={displayFont} crossorigin />
+    <link rel="preload" as="image" href={`${b}img/hero-768.webp`} imagesrcset={`${b}img/hero-480.webp 480w, ${b}img/hero-768.webp 768w, ${b}img/hero-1100.webp 1100w`} imagesizes="(max-width: 860px) 92vw, 46vw" fetchpriority="high" />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </Fragment>
+
+  <header slot="header" class="bar">
+    <div class="container bar__in">
+      <a class="logo" href="#top"><img src={`${b}img/logo-ink.webp`} width="520" height="123" alt="West Land Tattoo Lviv, на початок сторінки" /></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Меню</button>
+      <nav id="nav" class="nav" aria-label="Головне меню">
+        <a href="#works">Роботи</a>
+        <a href="#price">Вартість</a>
+        <a href="#masters">Майстри</a>
+        <a href="#together">Удвох і в подарунок</a>
+        <a href="#contacts">Контакти</a>
+        <FutureLink note={soon}>Блог</FutureLink>
+        <FutureLink note={soon}>English</FutureLink>
+      </nav>
+      <a class="btn btn--sm bar__cta" href={dm} target="_blank" rel="noopener">Записатися</a>
+    </div>
+  </header>
+
+  <Section id="hero" rec="R-001" class="hero container">
+    <div class="hero__text">
+      <h1><span>Тату у Львові.</span> <span>Від трафарету</span> <span>до шкіри</span></h1>
+      <p class="lead">Мінімалізм, графіка та парні тату від 1500 грн. Ескіз, розмір і місце погоджуємо ще до початку сеансу.</p>
+      <div class="actions">
+        <a class="btn" href={dm} target="_blank" rel="noopener">Написати в Instagram</a>
+        <a class="btn btn--line" href="tel:+380734373745">073 437 37 45</a>
+      </div>
+    </div>
+    <div class="transfer" style="--p:50%">
+      <img class="transfer__skin" src={`${b}img/hero-768.webp`} srcset={`${b}img/hero-480.webp 480w, ${b}img/hero-768.webp 768w, ${b}img/hero-1100.webp 1100w`} sizes="(max-width: 860px) 92vw, 46vw" width="1100" height="1467" alt="Робота студії: чорна рослинна графіка на плечі" fetchpriority="high" />
+      <img class="transfer__paper" src={`${b}img/stencil-768.webp`} srcset={`${b}img/stencil-480.webp 480w, ${b}img/stencil-768.webp 768w, ${b}img/stencil-1100.webp 1100w`} sizes="(max-width: 860px) 92vw, 46vw" width="1100" height="1467" alt="" />
+      <span class="transfer__edge" aria-hidden="true"><svg viewBox="0 0 28 16" width="28" height="16"><path d="M8 1 1 8l7 7M20 1l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" /></svg></span>
+      <label class="transfer__label" for="transfer">Потягніть, щоб перевести малюнок на шкіру</label>
+      <input id="transfer" class="transfer__range" type="range" min="0" max="100" value="50" aria-valuetext="Трафарет відкрито на 50 відсотків" />
+    </div>
+  </Section>
+
+  <Section id="works" rec="R-002" class="works container">
+    <div class="works__head">
+      <h2>Роботи, які вже носять</h2>
+      <p>Шість робіт студії: від тонкого напису до чорного рукава. Нові зʼявляються в <a href={ig} target="_blank" rel="noopener">Instagram студії</a>.</p>
+    </div>
+    <ul class="gallery">
+      {works.map((w, i) => (
+        <li class={`g${i + 1}`} data-reveal>
+          <figure>
+            <img src={`${b}img/${w.f}-480.webp`} srcset={`${b}img/${w.f}-480.webp 480w, ${b}img/${w.f}-${w.w}.webp ${w.w}w`} sizes="(max-width: 700px) 46vw, 31vw" width={w.w} height={w.h} loading="lazy" decoding="async" alt={w.alt} />
+            <figcaption>{w.t}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+    <FutureLink note={soon} class="textlink">Усе портфоліо за стилями</FutureLink>
+  </Section>
+
+  <Section id="price" rec="R-003" class="price">
+    <div class="container price__in">
+      <div class="price__list">
+        <h2>Скільки коштує тату</h2>
+        <p>Ціна залежить від розміру, складності, стилю та місця на тілі. Точну суму майстер назве після безкоштовної консультації.</p>
+        <dl>
+          <div><dt>Маленьке</dt><dd>від 1500 грн</dd></div>
+          <div><dt>Середнє</dt><dd>від 2500 грн</dd></div>
+          <div><dt>Велике</dt><dd>від 5000 грн</dd></div>
+        </dl>
+      </div>
+      <form class="brief" id="brief">
+        <h3>Зберіть повідомлення майстру</h3>
+        <p>Оберіть три речі, і текст для оцінки буде готовий.</p>
+        <fieldset><legend>Розмір</legend><div class="opts">
+          {[["маленьке","Маленьке"],["середнє","Середнє"],["велике","Велике"]].map(([v,l],i)=><label><input type="radio" name="size" value={v} checked={i===0} /><span>{l}</span></label>)}
+        </div></fieldset>
+        <fieldset><legend>Стиль</legend><div class="opts">
+          {["мінімалізм","fine line","графіка","blackwork","реалізм","ще не знаю"].map((v,i)=><label><input type="radio" name="style" value={v} checked={i===0} /><span>{v[0].toUpperCase()+v.slice(1)}</span></label>)}
+        </div></fieldset>
+        <fieldset><legend>Місце</legend><div class="opts">
+          {["рука","нога","спина","ребра","шия","інше місце"].map((v,i)=><label><input type="radio" name="place" value={v} checked={i===0} /><span>{v[0].toUpperCase()+v.slice(1)}</span></label>)}
+        </div></fieldset>
+        <output id="brief-text" for="brief">Вітаю! Хочу маленьке тату, стиль: мінімалізм, місце: рука. Підкажіть, будь ласка, вартість і вільний час.</output>
+        <div class="actions">
+          <button class="btn" type="button" id="brief-copy">Скопіювати текст</button>
+          <a class="btn btn--line" href={dm} target="_blank" rel="noopener">Відкрити Instagram</a>
+        </div>
+        <p class="brief__status" role="status" id="brief-status"></p>
+      </form>
+    </div>
+  </Section>
+
+  <Section id="process" rec="R-004" class="process container">
+    <h2>Що буде, коли ви напишете</h2>
+    <ol>
+      <li data-reveal><h3>Обговоримо ідею</h3><p>Надішліть референс або опишіть думку словами. Консультація безкоштовна.</p></li>
+      <li data-reveal style="--reveal-delay:80ms"><h3>Погодимо ескіз</h3><p>Разом визначимо малюнок, розмір і місце. Можна прийти зі своїм ескізом.</p></li>
+      <li data-reveal style="--reveal-delay:160ms"><h3>Зробимо тату</h3><p>Майстер готує стерильне робоче місце й працює одноразовими голками.</p></li>
+      <li data-reveal style="--reveal-delay:240ms"><h3>Допоможемо загоїти</h3><p>Наклеїмо плівку на 5 днів і розкажемо про догляд удома.</p></li>
+    </ol>
+  </Section>
+
+  <Section id="together" rec="R-005" class="together">
+    <div class="container together__in">
+      <div class="together__main">
+        <h2>Тату один одному</h2>
+        <p class="lead">Ви приходите вдвох, берете машинку й робите тату одне одному. Спершу обоє тренуєтеся на штучній шкірі, а майстер поруч від початку до кінця.</p>
+        <a class="btn btn--inv" href={dm} target="_blank" rel="noopener">Дізнатися про вільні дати</a>
+      </div>
+      <div class="gift">
+        <h3>Сертифікат на тату</h3>
+        <p>Отримувач сам обирає ескіз, стиль і майстра.</p>
+        <dl>
+          <div><dt>Номінал</dt><dd>2 000–10 000 грн</dd></div>
+          <div><dt>Діє</dt><dd>6 місяців після активації</dd></div>
+          <div><dt>Формат</dt><dd>PDF або друкований</dd></div>
+        </dl>
+        <FutureLink note={soon} class="textlink">Оформити сертифікат онлайн</FutureLink>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="masters" class="masters container">
+    <h2>До кого ви йдете</h2>
+    <div class="masters__grid">
+      <article data-reveal>
+        <img src={`${b}img/anastasia-480.webp`} srcset={`${b}img/anastasia-480.webp 480w, ${b}img/anastasia-853.webp 853w`} sizes="(max-width: 700px) 92vw, 40vw" width="853" height="1280" loading="lazy" alt="Тату-майстриня Анастасія у студії" />
+        <h3>Анастасія</h3>
+        <p>Улюблений стиль — графіка. Надає перевагу чорно-білим татуюванням і створює авторські ескізи.</p>
+        <FutureLink note={soon} class="textlink">Роботи Анастасії</FutureLink>
+      </article>
+      <article data-reveal>
+        <img src={`${b}img/iryna-480.webp`} srcset={`${b}img/iryna-480.webp 480w, ${b}img/iryna-720.webp 720w`} sizes="(max-width: 700px) 92vw, 34vw" width="720" height="1280" loading="lazy" alt="Тату-майстриня Ірина біля робочого крісла" />
+        <h3>Ірина</h3>
+        <p>Працює у fine line, мінімалізмі та графіці. До неї йдуть по делікатні композиції.</p>
+        <FutureLink note={soon} class="textlink">Роботи Ірини</FutureLink>
+      </article>
+    </div>
+  </Section>
+
+  <Section id="faq" class="faq container">
+    <h2>Запитують перед першим тату</h2>
+    <div class="faq__list">
+      {faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+    </div>
+  </Section>
+
+  <Section id="contacts" rec="R-006" class="contacts">
+    <div class="container contacts__in">
+      <h2>Приходьте на Квітки‑Основʼяненка, 4</h2>
+      <div class="contacts__facts">
+        <p><strong>Щодня 09:00–23:00</strong><br />За попереднім записом</p>
+        <p><strong>15–20 хвилин пішки з центру</strong><br />Поруч можна припаркуватися</p>
+        <p><a href="tel:+380734373745">+38 073 437 37 45</a><br /><a href="mailto:westlandtattoolviv@gmail.com">westlandtattoolviv@gmail.com</a></p>
+      </div>
+      <div class="actions">
+        <a class="btn btn--inv" href={dm} target="_blank" rel="noopener">Написати в Instagram</a>
+        <a class="btn btn--ghost" href={map} target="_blank" rel="noopener">Прокласти маршрут</a>
+      </div>
+    </div>
+  </Section>
+
+  <footer slot="footer" class="foot">
+    <div class="container foot__in">
+      <a href="#top"><img src={`${b}img/logo-white.webp`} width="520" height="123" loading="lazy" alt="West Land Tattoo Lviv, на початок сторінки" /></a>
+      <nav aria-label="Профілі студії">
+        <a href={ig} target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@westlandtattoolviv" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.facebook.com/profile.php?id=61571214071648" target="_blank" rel="noopener">Facebook</a>
+        <FutureLink note={soon}>Політика конфіденційності</FutureLink>
+      </nav>
+    </div>
+  </footer>
+  <div class="dock" slot="footer">
+    <a class="btn" href={dm} target="_blank" rel="noopener">Написати</a>
+    <a class="btn btn--line" href="tel:+380734373745">Подзвонити</a>
+  </div>
+  <script src="../scripts/page.ts"></script>
+</Base>
